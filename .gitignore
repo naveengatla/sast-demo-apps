@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+target/
+*.db
+*.sarif
+codeql-db*/
+.sast-rule-pack/
