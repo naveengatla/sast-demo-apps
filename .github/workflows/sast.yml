@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   sast:
-    uses: <OWNER>/sast-rule-pack/.github/workflows/sast.yml@v1
+    uses: naveengatla-org/sast-rule-pack/.github/workflows/sast.yml@v1

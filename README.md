@@ -1,7 +1,7 @@
 # sast-demo-apps
 
 > **Deliberately vulnerable code. Do not deploy.** These two small apps exist to exercise the
-> [sast-rule-pack](../sast-rule-pack) Semgrep rules and CodeQL queries.
+> [sast-rule-pack](https://github.com/naveengatla-org/sast-rule-pack) Semgrep rules and CodeQL queries.
 
 Every planted bug sits next to a safe twin, so you can compare the vulnerable code with the fix.
 Comments in the code mark what each scanner must find:
@@ -69,7 +69,7 @@ tests: `cd scripts; ..\.venv\Scripts\python -m pytest -q`.
 ```yaml
 jobs:
   sast:
-    uses: <OWNER>/sast-rule-pack/.github/workflows/sast.yml@v1
+    uses: naveengatla-org/sast-rule-pack/.github/workflows/sast.yml@v1
 ```
 
 Findings show up under **Security → Code scanning** and inline on pull requests.
