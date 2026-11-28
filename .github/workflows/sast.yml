@@ -1,0 +1,15 @@
+name: SAST
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  sast:
+    uses: <OWNER>/sast-rule-pack/.github/workflows/sast.yml@v1
