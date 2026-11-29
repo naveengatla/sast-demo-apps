@@ -29,6 +29,20 @@ Results with the pack:
 - **CodeQL caught all 3 cross-file bugs**, which Semgrep can't follow. It also found the same-file
   Java SQLi and SSRF, with no false positives.
 
+## On a pull request
+
+[PR #1](https://github.com/naveengatla/sast-demo-apps/pull/1) adds two new features, each with a
+security bug and no test markers. It is kept open on purpose. The scan reports both bugs inline on
+the changed lines, with fix guidance:
+- **Semgrep:** SSRF in a new FastAPI webhook route.
+- **CodeQL:** SQL injection that crosses the Spring controller → service → repository layers.
+
+![Inline Semgrep and CodeQL alerts on PR #1](docs/demo-pr.png)
+
+Code scanning's checks fail because the PR adds new alerts. The scan jobs themselves pass:
+
+![PR checks: 2 new alerts, scan jobs green](docs/demo-pr-checks.png)
+
 ## Run the apps
 
 FastAPI (Python 3.12):
