@@ -17,6 +17,10 @@ public class UserService {
         return repository.findByName(name);
     }
 
+    public List<Map<String, Object>> listSorted(String sort) {
+        return repository.listSorted(sort);
+    }
+
     public List<Map<String, Object>> findSafe(String name) {
         return repository.findByNameSafe(name);
     }

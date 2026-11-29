@@ -35,6 +35,11 @@ public class UserController {
         return userService.find(name);
     }
 
+    @GetMapping
+    public List<Map<String, Object>> list(@RequestParam(defaultValue = "id") String sort) {
+        return userService.listSorted(sort);
+    }
+
     @GetMapping("/search-safe")
     public List<Map<String, Object>> searchSafe(@RequestParam String name) {
         return userService.findSafe(name);

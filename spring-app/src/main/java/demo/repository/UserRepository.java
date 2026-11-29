@@ -18,6 +18,10 @@ public class UserRepository {
         return rawQuery("SELECT * FROM users WHERE name = '" + name + "'");
     }
 
+    public List<Map<String, Object>> listSorted(String sort) {
+        return rawQuery("SELECT id, name, email FROM users ORDER BY " + sort);
+    }
+
     public List<Map<String, Object>> findByNameSafe(String name) {
         return jdbcTemplate.queryForList("SELECT * FROM users WHERE name = ?", name);
     }
