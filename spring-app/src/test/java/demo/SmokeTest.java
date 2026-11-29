@@ -38,4 +38,16 @@ class SmokeTest {
     void adminStatsWithCredentials() throws Exception {
         mvc.perform(get("/admin/stats").with(httpBasic("demo", "demo-FAKE"))).andExpect(status().isOk());
     }
+
+    @Test
+    void nameLookupTreatsInputAsAParameter() throws Exception {
+        mvc.perform(get("/users/search").param("name", "' OR '1'='1"))
+                .andExpect(status().isOk())
+                .andExpect(result -> {
+                    String body = result.getResponse().getContentAsString();
+                    if (!body.equals("[]")) {
+                        throw new AssertionError("Expected no rows for non-existent literal name, got: " + body);
+                    }
+                });
+    }
 }

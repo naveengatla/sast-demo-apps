@@ -14,8 +14,7 @@ public class UserRepository {
     }
 
     public List<Map<String, Object>> findByName(String name) {
-        // codeql: sast-pack/java/sqli-cross-layer (input comes from UserController via UserService)
-        return rawQuery("SELECT * FROM users WHERE name = '" + name + "'");
+        return jdbcTemplate.queryForList("SELECT * FROM users WHERE name = ?", name);
     }
 
     public List<Map<String, Object>> findByNameSafe(String name) {
